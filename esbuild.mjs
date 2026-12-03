@@ -1,13 +1,10 @@
 // Bundles the extension (and, with --tests, the integration tests) with esbuild.
 import { build, context } from "esbuild";
-import { copyFileSync, globSync, mkdirSync } from "node:fs";
+import { globSync } from "node:fs";
+import "./scripts/copy-runtime.mjs";
 
 const watch = process.argv.includes("--watch");
 const tests = process.argv.includes("--tests");
-
-// The web-tree-sitter runtime WASM is loaded at run time next to the grammar WASM.
-mkdirSync("parsers", { recursive: true });
-copyFileSync("node_modules/web-tree-sitter/web-tree-sitter.wasm", "parsers/web-tree-sitter.wasm");
 
 const common = {
   bundle: true,

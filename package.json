@@ -92,6 +92,7 @@
     "parser": "node scripts/build-parser.mjs",
     "build": "tsc --noEmit && node esbuild.mjs",
     "watch": "node esbuild.mjs --watch",
+    "pretest": "node scripts/copy-runtime.mjs",
     "test": "mocha",
     "test:integration": "npm run build && node esbuild.mjs --tests && node out/test/integration/run.js",
     "package": "npm run build && vsce package --allow-missing-repository"
