@@ -1,0 +1,113 @@
+{
+  "name": "vscode-obschanges",
+  "displayName": "OBS Changes",
+  "description": "Support for Open Build Service *.changes files (highlighting, reference links, datetime update, navigation)",
+  "version": "0.1.0",
+  "publisher": "imobachgs",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onLanguage:obschanges"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "obschanges",
+        "aliases": [
+          "OBS Changes",
+          "obschanges"
+        ],
+        "extensions": [
+          ".changes"
+        ]
+      }
+    ],
+    "semanticTokenScopes": [
+      {
+        "language": "obschanges",
+        "scopes": {
+          "string": [
+            "markup.underline.link"
+          ]
+        }
+      }
+    ],
+    "configuration": {
+      "title": "OBS Changes",
+      "properties": {
+        "obschanges.highlightReferences": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Highlight references (`bsc#123`, `CVE-2024-1`...) and make them links."
+        },
+        "obschanges.references": {
+          "type": "object",
+          "default": {},
+          "additionalProperties": {
+            "type": "string"
+          },
+          "markdownDescription": "Maps reference prefixes (case sensitive) to URL templates where `{id}` is replaced by the text after the `#`. Entries override the defaults (`bsc`, `boo`, `jsc`, `gh`, `CVE`). Example: `{ \"bnc\": \"https://bugzilla.novell.com/show_bug.cgi?id={id}\" }`."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "obschanges.followReference",
+        "title": "Follow Reference at Cursor",
+        "category": "OBS Changes"
+      },
+      {
+        "command": "obschanges.updateDatetime",
+        "title": "Set Entry Datetime to Now",
+        "category": "OBS Changes"
+      },
+      {
+        "command": "obschanges.nextEntry",
+        "title": "Go to Next Entry",
+        "category": "OBS Changes"
+      },
+      {
+        "command": "obschanges.previousEntry",
+        "title": "Go to Previous Entry",
+        "category": "OBS Changes"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        { "command": "obschanges.followReference", "when": "editorLangId == obschanges && obschanges.parserLoaded" },
+        { "command": "obschanges.updateDatetime", "when": "editorLangId == obschanges && obschanges.parserLoaded" },
+        { "command": "obschanges.nextEntry", "when": "editorLangId == obschanges && obschanges.parserLoaded" },
+        { "command": "obschanges.previousEntry", "when": "editorLangId == obschanges && obschanges.parserLoaded" }
+      ]
+    }
+  },
+  "scripts": {
+    "parser": "node scripts/build-parser.mjs",
+    "build": "tsc --noEmit && node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "test": "mocha",
+    "test:integration": "npm run build && node esbuild.mjs --tests && node out/test/integration/run.js",
+    "package": "npm run build && vsce package --allow-missing-repository"
+  },
+  "dependencies": {
+    "web-tree-sitter": "^0.27.2"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.90.0",
+    "@vscode/test-electron": "^2.5.2",
+    "@vscode/vsce": "^3.0.0",
+    "esbuild": "^0.25.0",
+    "mocha": "^11.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "import": ["tsx"],
+  "spec": ["test/unit/**/*.test.ts"],
+  "timeout": 20000
+}

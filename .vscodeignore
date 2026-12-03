@@ -1,0 +1,7 @@
+**
+!dist/extension.js
+!parsers/*.wasm
+!queries/highlights.scm
+!package.json
+!README.md
+!LICENSE

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+out/
+.vscode-test/
+*.vsix
+# Copied from node_modules by the build
+parsers/web-tree-sitter.wasm
